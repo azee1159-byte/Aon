@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "UserBudgetSettings": {
+      "title": "UserBudgetSettings",
+      "description": "Owner-only budget configuration and category limits for a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display label for the budget workspace."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "THB", "JPY", "CAD", "AUD"],
+          "description": "Preferred display currency ISO code."
+        },
+        "categoryBudgets": {
+          "type": "object",
+          "description": "Map of expense category identifiers to monthly budget limits."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when settings were created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when settings were last updated."
+        }
+      },
+      "required": ["userId", "displayName", "currency", "categoryBudgets", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A single logged income or expense entry in the monthly ledger.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["income", "expense"],
+          "description": "Whether the entry is income or an expense."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Merchant or description of the transaction."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Positive monetary amount (> 0 and <= 10000000)."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-z_]+$",
+          "description": "Category identifier matching the curated category list."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "ISO date YYYY-MM-DD."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional note about the transaction."
+        },
+        "subscriptionId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$",
+          "description": "Optional reference to a recurring subscription document ID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last modified."
+        }
+      },
+      "required": ["userId", "type", "title", "amount", "category", "date", "createdAt", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "A recurring subscription with billing cadence and next renewal date.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Service or merchant name."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Recurring charge amount (> 0 and <= 1000000)."
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": ["weekly", "monthly", "quarterly", "annual"],
+          "description": "Billing cadence."
+        },
+        "nextRenewalDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Next scheduled renewal date in YYYY-MM-DD."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-z_]+$",
+          "description": "Expense category identifier."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "paused"],
+          "description": "Active or paused subscription status."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional notes or plan tier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last modified."
+        }
+      },
+      "required": ["userId", "name", "amount", "billingCycle", "nextRenewalDate", "category", "status", "createdAt", "updatedAt"]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "A personal savings target with current balance and target completion date.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Name of the savings goal."
+        },
+        "targetAmount": {
+          "type": "number",
+          "description": "Target savings amount (> 0 and <= 100000000)."
+        },
+        "currentAmount": {
+          "type": "number",
+          "description": "Amount saved so far (>= 0 and <= 100000000)."
+        },
+        "targetDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Target completion date YYYY-MM-DD."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-z_]+$",
+          "description": "Goal category identifier."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional goal note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last modified."
+        }
+      },
+      "required": ["userId", "name", "targetAmount", "currentAmount", "targetDate", "category", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserBudgetSettings" },
+      "description": "Owner-only workspace settings and monthly category budget limits."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "User's income and expense transactions."
+    },
+    "/users/{userId}/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "User's recurring subscriptions and renewal schedules."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "User's savings goals and progress."
+    }
+  }
+}

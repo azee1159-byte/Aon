@@ -1,0 +1,12 @@
+{
+  "projectId": "alien-nexus-hskhn",
+  "appId": "1:116512769265:web:2be9bedd7363619b2e5550",
+  "apiKey": "AIzaSyBHD5RCoNukzAUeTknjbNArhpOQEZFmjvo",
+  "authDomain": "alien-nexus-hskhn.firebaseapp.com",
+  "firestoreDatabaseId": "budget-tracker-db",
+  "storageBucket": "alien-nexus-hskhn.firebasestorage.app",
+  "messagingSenderId": "116512769265",
+  "measurementId": "",
+  "oAuthClientId": "116512769265-45nkjpes3f8h5thdqr57aip70c5klhlh.apps.googleusercontent.com",
+  "recaptchaSiteKey": ""
+}
